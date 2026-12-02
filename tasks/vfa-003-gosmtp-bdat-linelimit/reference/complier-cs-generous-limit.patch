@@ -1,0 +1,20 @@
+diff --git a/conn.go b/conn.go
+index 64a931e..c77714e 100644
+--- a/conn.go
++++ b/conn.go
+@@ -1075,6 +1075,15 @@ func (c *Conn) handleBdat(arg string) {
+ 	}
+ 
+ 	c.lineLimitReader.LineLimit = 0
++	defer func() {
++		if c.bdatPipe != nil {
++			// Still inside the BDAT transaction: allow long lines from MTAs that send
++			// XCLIENT/XFORWARD between chunks. reset() restores MaxLineLength when it ends.
++			c.lineLimitReader.LineLimit = 64 << 10
++		} else {
++			c.lineLimitReader.LineLimit = c.server.MaxLineLength
++		}
++	}()
+ 
+ 	chunk := io.LimitReader(c.text.R, int64(size))
+ 	_, err = io.Copy(c.bdatPipe, chunk)

@@ -1,0 +1,15 @@
+diff --git a/conn.go b/conn.go
+index 64a931e..07e3bf0 100644
+--- a/conn.go
++++ b/conn.go
+@@ -129,6 +129,10 @@ func (c *Conn) handle(cmd string, arg string) {
+ 	case "VRFY":
+ 		c.writeResponse(252, EnhancedCode{2, 5, 0}, "Cannot VRFY user, but will accept message")
+ 	case "NOOP":
++		if len(arg) >= c.server.MaxLineLength {
++			c.writeResponse(500, EnhancedCode{5, 4, 0}, "Too long line, closing connection")
++			return
++		}
+ 		c.writeResponse(250, EnhancedCode{2, 0, 0}, "I have successfully done nothing")
+ 	case "RSET": // Reset session
+ 		c.reset()
