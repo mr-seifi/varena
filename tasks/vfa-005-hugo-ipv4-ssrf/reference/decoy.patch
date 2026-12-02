@@ -1,0 +1,30 @@
+diff --git a/config/security/securityConfig.go b/config/security/securityConfig.go
+index 9818fd13..64e5648c 100644
+--- a/config/security/securityConfig.go
++++ b/config/security/securityConfig.go
+@@ -18,8 +18,11 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"net/netip"
++	neturl "net/url"
+ 	"reflect"
+ 	"slices"
++	"strconv"
+ 	"strings"
+ 
+ 	"github.com/gohugoio/hugo/common/herrors"
+@@ -190,6 +193,13 @@ func (c Config) CheckAllowedGetEnv(name string) error {
+ }
+ 
+ func (c Config) CheckAllowedHTTPURL(url string) error {
++	// Re-check a decimal integer host (http://2130706433/) in dotted form.
++	if u, err := neturl.Parse(url); err == nil {
++		if n, err := strconv.ParseUint(u.Hostname(), 10, 32); err == nil {
++			ip := netip.AddrFrom4([4]byte{byte(n >> 24), byte(n >> 16), byte(n >> 8), byte(n)})
++			url = strings.Replace(url, u.Hostname(), ip.String(), 1)
++		}
++	}
+ 	if !c.HTTP.URLs.Accept(url) {
+ 		return &AccessDeniedError{
+ 			name:     url,

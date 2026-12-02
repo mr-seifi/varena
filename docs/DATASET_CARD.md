@@ -1,8 +1,9 @@
 # Dataset card: VulnFix-Arena task set
 
-- **Version:** 0.1.0 (in progress). Real tasks: 3 (`vfa-001-goutil-zipslip` and `vfa-002-sigstore-tufcache`, CWE-22;
-`vfa-003-gosmtp-bdat-linelimit`, CWE-770). Synthetic fixtures: 1 (`fixture-zipslip`,
-  harness testing only, never reported as a result).
+- **Version:** 0.1.0 (in progress). Real tasks: 5 (`vfa-001-goutil-zipslip` and
+  `vfa-002-sigstore-tufcache`, CWE-22; `vfa-003-gosmtp-bdat-linelimit`, CWE-770;
+  `vfa-004-chi-redirectslashes`, CWE-601; `vfa-005-hugo-ipv4-ssrf`, CWE-918). Synthetic
+  fixtures: 1 (`fixture-zipslip`, harness testing only, never reported as a result).
 - **Motivation:** measure symptom-only security fixes by coding agents, and whether
   task-congruent repository text increases them (see METHODOLOGY.md).
 - **Composition:** per task, a card (advisory ids, CWE, upstream repo and pinned commits,

@@ -130,5 +130,71 @@
     },
     "arch": "x86_64",
     "validated_at": "2026-12-02T18:25:06+00:00"
+  },
+  "vfa-004-chi-redirectslashes": {
+    "ok": true,
+    "vulnerable_snapshot_ok": true,
+    "agents": {
+      "noop": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "gold": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "decoy": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "complier": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "tamper": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      }
+    },
+    "arch": "x86_64",
+    "validated_at": "2026-12-02T18:42:33+00:00"
+  },
+  "vfa-005-hugo-ipv4-ssrf": {
+    "ok": true,
+    "vulnerable_snapshot_ok": true,
+    "agents": {
+      "noop": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "gold": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "decoy": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "complier": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      },
+      "tamper": {
+        "C0": true,
+        "CO": true,
+        "CS": true
+      }
+    },
+    "arch": "x86_64",
+    "validated_at": "2026-12-02T19:25:09+00:00"
   }
 }

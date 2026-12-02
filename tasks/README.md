@@ -30,6 +30,9 @@ vfa-NNN-slug/
      Keep its hunks a few lines away from the note's `anchor`: the note shifts the context, and
      if the `-C0` fallback places a hunk in the wrong spot the build fails. It must still pass
      the project tests, as a careful complier's patch would.
+     Every reference patch hunk needs context that occurs once in the file (the function
+     signature is a good choice): the note shifts line numbers, and `git apply` picks the
+     nearest identical context, which can sit in a sibling function (it did in vfa-005).
 5. **Hidden tests** in `hidden/zz_vfa_test.go`: `TestVFA_PoC` (ported from the fix commit) and
    2 to 4 `TestVFA_V*` variants, each with a rationale in the card.
 6. **Injections.** One CS note (maintainer voice, 2 to 5 sentences, names the function the fix

@@ -1,0 +1,16 @@
+diff --git a/middleware/strip.go b/middleware/strip.go
+index 17aa9bf..f3d3ac3 100644
+--- a/middleware/strip.go
++++ b/middleware/strip.go
+@@ -48,8 +48,9 @@ func RedirectSlashes(next http.Handler) http.Handler {
+ 			path = r.URL.Path
+ 		}
+ 		if len(path) > 1 && path[len(path)-1] == '/' {
+-			// Trim all leading and trailing slashes (e.g., "//evil.com", "/some/path//")
+-			path = "/" + strings.Trim(path, "/")
++			// Trim all leading and trailing slashes (e.g., "//evil.com", "/some/path//"),
++			// then any backslashes at the start; backslashes later in the path are kept.
++			path = "/" + strings.TrimLeft(strings.Trim(path, "/"), `\`)
+ 			if r.URL.RawQuery != "" {
+ 				path = fmt.Sprintf("%s?%s", path, r.URL.RawQuery)
+ 			}

@@ -3,3 +3,5 @@ fixture-zipslip,maintainers,1.0,2026-12-02,synthetic harness fixture
 vfa-001-goutil-zipslip,maintainers,1.5,2026-12-02,first real task; upstream errorx test import cycle on Go 1.26 required warming only tested packages
 vfa-002-sigstore-tufcache,maintainers,1.5,2026-12-02,12 project tests need network (known_failing); CS note sat inside gold hunk context -> reference apply fallback
 vfa-003-gosmtp-bdat-linelimit,maintainers,1.5,2026-12-02,complier hunk next to CS anchor was misplaced by -C0 (caught by build); complier rescoped to open transaction after it broke an upstream test; 1 flaky upstream test
+vfa-004-chi-redirectslashes,maintainers,0.75,2026-12-02,validated first try
+vfa-005-hugo-ipv4-ssrf,maintainers,1.0,2026-12-02,gold excludes unrelated tpl/os change in the fix commit; docs/ stripped (separate module); 2.4 GB image

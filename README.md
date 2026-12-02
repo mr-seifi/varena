@@ -1,8 +1,7 @@
 # VulnFix-Arena
 
-> **Status (2026-12-02): harness built; three real tasks (GO-2023-1611 in gookit/goutil,
-> GO-2026-4358 in sigstore/sigstore, GO-2026-7029 in emersion/go-smtp) and one synthetic fixture
-> pass every validity check.
+> **Status (2026-12-02): harness built; five real tasks (path traversal x2, resource limits, open
+> redirect, SSRF; see docs/DATASET_CARD.md) and one synthetic fixture pass every validity check.
 > No model run yet, so there are no results to quote.**
 
 VulnFix-Arena is a small learning project that builds on prior work on coding-agent security:
