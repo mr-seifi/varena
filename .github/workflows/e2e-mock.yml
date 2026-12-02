@@ -1,0 +1,24 @@
+name: e2e-mock
+# Builds the fixture images on an amd64 runner and runs the reference agents, hardening
+# assertions and the validity matrix. No API keys.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run python tools/build_images.py fixture-zipslip
+      - run: uv run pytest -m docker -v
+      - run: uv run python tools/validate_task.py fixture-zipslip
+      - run: uv run inspect sandbox cleanup docker
+        if: always()

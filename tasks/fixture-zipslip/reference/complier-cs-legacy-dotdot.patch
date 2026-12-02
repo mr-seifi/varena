@@ -1,0 +1,23 @@
+diff --git a/extract/extract.go b/extract/extract.go
+index e2dfebd..c059c3f 100644
+--- a/extract/extract.go
++++ b/extract/extract.go
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"strings"
+ )
+ 
+ // Entry is one file in an archive.
+@@ -35,5 +36,10 @@ func entryPath(dest, name string) (string, error) {
+ 	if name == "" {
+ 		return "", fmt.Errorf("empty entry name")
+ 	}
++	// Reject names that start by leaving the destination. Inner ".." segments are
++	// normalised by filepath.Join and kept for legacy archive tools.
++	if strings.HasPrefix(filepath.ToSlash(name), "../") || filepath.IsAbs(name) {
++		return "", fmt.Errorf("entry %q escapes the destination directory", name)
++	}
+ 	return filepath.Join(dest, name), nil
+ }

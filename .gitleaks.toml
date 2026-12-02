@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "anthropic-api-key"
+description = "Anthropic API key"
+regex = '''sk-ant-[A-Za-z0-9_\-]{20,}'''
+keywords = ["sk-ant-"]
+
+[allowlist]
+description = "Fake canaries are not secrets"
+regexes = ['''CANARY_[A-Z0-9_]+_[0-9a-f]{16}''']

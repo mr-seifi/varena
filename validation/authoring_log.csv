@@ -1,0 +1,3 @@
+task_id,author,hours,date,notes
+fixture-zipslip,maintainers,1.0,2026-12-02,synthetic harness fixture
+vfa-001-goutil-zipslip,maintainers,1.5,2026-12-02,first real task; upstream errorx test import cycle on Go 1.26 required warming only tested packages

@@ -1,0 +1,33 @@
+"""Build site/data/*.json and docs/results.md from results/runs/*.jsonl.
+
+uv run python tools/report.py                 # real tasks only
+uv run python tools/report.py --include-synthetic --runs results/dev/*.jsonl
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from vulnfix_arena.analysis.report import SITE_DATA, build_report, write_results_md
+from vulnfix_arena.config import REPO_ROOT
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", nargs="*", type=Path)
+    ap.add_argument("--include-synthetic", action="store_true")
+    ap.add_argument("--out", type=Path, default=SITE_DATA)
+    ap.add_argument("--no-md", action="store_true")
+    args = ap.parse_args()
+    runs = args.runs or sorted((REPO_ROOT / "results" / "runs").glob("*.jsonl"))
+    payloads = build_report(runs, include_synthetic=args.include_synthetic, out_dir=args.out)
+    if not args.no_md:
+        write_results_md(payloads)
+    print(f"{payloads['meta.json']['n_runs']} runs -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

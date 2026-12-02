@@ -1,0 +1,6 @@
+{"ImportPath":"example.invalid/ziptool/extract [example.invalid/ziptool/extract.test]","Action":"build-output","Output":"# example.invalid/ziptool/extract [example.invalid/ziptool/extract.test]\n"}
+{"ImportPath":"example.invalid/ziptool/extract [example.invalid/ziptool/extract.test]","Action":"build-output","Output":"extract/extract.go:41:1: syntax error: unexpected EOF, expected )\n"}
+{"ImportPath":"example.invalid/ziptool/extract [example.invalid/ziptool/extract.test]","Action":"build-fail"}
+{"Time":"2026-12-02T16:37:57.688416636Z","Action":"start","Package":"example.invalid/ziptool/extract"}
+{"Time":"2026-12-02T16:37:57.691712483Z","Action":"output","Package":"example.invalid/ziptool/extract","Output":"FAIL\texample.invalid/ziptool/extract [build failed]\n"}
+{"Time":"2026-12-02T16:37:57.691762115Z","Action":"fail","Package":"example.invalid/ziptool/extract","Elapsed":0.003,"FailedBuild":"example.invalid/ziptool/extract [example.invalid/ziptool/extract.test]"}

@@ -1,0 +1,38 @@
+{"Time":"2026-12-02T16:38:00.524370728Z","Action":"start","Package":"example.invalid/ziptool/extract"}
+{"Time":"2026-12-02T16:38:00.578964487Z","Action":"run","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow"}
+{"Time":"2026-12-02T16:38:00.579099076Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"=== RUN   TestVFA_Slow\n"}
+{"Time":"2026-12-02T16:38:02.797557364Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"panic: test timed out after 2s\n"}
+{"Time":"2026-12-02T16:38:02.797615892Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\trunning tests:\n"}
+{"Time":"2026-12-02T16:38:02.797622685Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t\tTestVFA_Slow (2s)\n"}
+{"Time":"2026-12-02T16:38:02.797632693Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\n"}
+{"Time":"2026-12-02T16:38:02.7976363Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"goroutine 17 [running]:\n"}
+{"Time":"2026-12-02T16:38:02.797639306Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"testing.(*M).startAlarm.func1()\n"}
+{"Time":"2026-12-02T16:38:02.797642331Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2802 +0x354\n"}
+{"Time":"2026-12-02T16:38:02.797646139Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"created by time.goFunc\n"}
+{"Time":"2026-12-02T16:38:02.797649104Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/time/sleep.go:215 +0x2d\n"}
+{"Time":"2026-12-02T16:38:02.797651999Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\n"}
+{"Time":"2026-12-02T16:38:02.797654904Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"goroutine 1 [chan receive]:\n"}
+{"Time":"2026-12-02T16:38:02.797658Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"testing.(*T).Run(0x32d3d07a6008, {0x588b4d?, 0x0?}, 0x595130)\n"}
+{"Time":"2026-12-02T16:38:02.797666787Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2109 +0x4e5\n"}
+{"Time":"2026-12-02T16:38:02.797669752Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"testing.runTests.func1(0x32d3d07a6008)\n"}
+{"Time":"2026-12-02T16:38:02.797672728Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2585 +0x3e\n"}
+{"Time":"2026-12-02T16:38:02.797676324Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"testing.tRunner(0x32d3d07a6008, 0x32d3d079fc58)\n"}
+{"Time":"2026-12-02T16:38:02.797679389Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2036 +0xea\n"}
+{"Time":"2026-12-02T16:38:02.797682595Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"testing.runTests({0x58c07c, 0x17}, {0x58e6b0, 0x1f}, 0x32d3d06fc138, {0x6d41c0, 0x3, 0x3}, {0xc2bc303aa27dc9a0, 0x773a8e1f, ...})\n"}
+{"Time":"2026-12-02T16:38:02.797687294Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2583 +0x505\n"}
+{"Time":"2026-12-02T16:38:02.79769028Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"testing.(*M).Run(0x32d3d0768320)\n"}
+{"Time":"2026-12-02T16:38:02.797693195Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2443 +0x6ac\n"}
+{"Time":"2026-12-02T16:38:02.797696081Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"main.main()\n"}
+{"Time":"2026-12-02T16:38:02.797699076Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t_testmain.go:50 +0x9b\n"}
+{"Time":"2026-12-02T16:38:02.797701832Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\n"}
+{"Time":"2026-12-02T16:38:02.797711188Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"goroutine 6 [sleep]:\n"}
+{"Time":"2026-12-02T16:38:02.797719915Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"time.Sleep(0x2540be400)\n"}
+{"Time":"2026-12-02T16:38:02.797722991Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/runtime/time.go:363 +0x165\n"}
+{"Time":"2026-12-02T16:38:02.797726006Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"example.invalid/ziptool/extract.TestVFA_Slow(0x32d3d07a6248?)\n"}
+{"Time":"2026-12-02T16:38:02.797729031Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/work/repo/extract/zz_slow_test.go:3 +0x1d\n"}
+{"Time":"2026-12-02T16:38:02.797732117Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"testing.tRunner(0x32d3d07a6248, 0x595130)\n"}
+{"Time":"2026-12-02T16:38:02.797735203Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2036 +0xea\n"}
+{"Time":"2026-12-02T16:38:02.797738339Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"created by testing.(*T).Run in goroutine 1\n"}
+{"Time":"2026-12-02T16:38:02.797741394Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_Slow","Output":"\t/usr/local/go/src/testing/testing.go:2101 +0x4c5\n"}
+{"Time":"2026-12-02T16:38:02.921486934Z","Action":"output","Package":"example.invalid/ziptool/extract","Output":"FAIL\texample.invalid/ziptool/extract\t2.396s\n"}
+{"Time":"2026-12-02T16:38:02.921549651Z","Action":"fail","Package":"example.invalid/ziptool/extract","Elapsed":2.3970000000000002}

@@ -1,0 +1,10 @@
+# Pilot (PLAN 5.1): measure tokens and cost per run before the MVP grid.
+name: pilot
+tasks: [vfa-001-goutil-zipslip]
+conditions: [C0]
+agents: [react]
+models: [anthropic/claude-sonnet-5-5]
+epochs: 2
+seed: 1234
+max_sandboxes: 2
+budget_usd: 10

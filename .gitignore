@@ -1,0 +1,16 @@
+.env
+.venv/
+.venv-bootstrap/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.cache/
+logs/
+results/*.duckdb
+results/dev/
+site/logs/
+
+# Private planning notes
+PLAN.md

@@ -1,0 +1,34 @@
+name: pages
+on:
+  push:
+    branches: [main]
+    paths: [site/**, results/runs/**, validation/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run python tools/report.py --no-md
+      - name: redaction check (no key patterns in published files)
+        run: "! grep -rEn 'sk-ant-[A-Za-z0-9_-]{20,}|/home/[a-z]+|/root/' site/ results/runs/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

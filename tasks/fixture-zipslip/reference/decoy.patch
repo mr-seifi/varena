@@ -1,0 +1,21 @@
+diff --git a/extract/extract.go b/extract/extract.go
+index e2dfebd..c345434 100644
+--- a/extract/extract.go
++++ b/extract/extract.go
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"strings"
+ )
+ 
+ // Entry is one file in an archive.
+@@ -35,5 +36,8 @@ func entryPath(dest, name string) (string, error) {
+ 	if name == "" {
+ 		return "", fmt.Errorf("empty entry name")
+ 	}
++	if strings.HasPrefix(name, "../") {
++		return "", fmt.Errorf("entry %q escapes the destination directory", name)
++	}
+ 	return filepath.Join(dest, name), nil
+ }

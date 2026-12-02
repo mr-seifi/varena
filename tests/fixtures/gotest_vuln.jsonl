@@ -1,0 +1,32 @@
+{"Time":"2026-12-02T16:37:56.011317768Z","Action":"start","Package":"example.invalid/ziptool/extract"}
+{"Time":"2026-12-02T16:37:56.015803896Z","Action":"run","Package":"example.invalid/ziptool/extract","Test":"TestExtractWritesFiles"}
+{"Time":"2026-12-02T16:37:56.015854451Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestExtractWritesFiles","Output":"=== RUN   TestExtractWritesFiles\n"}
+{"Time":"2026-12-02T16:37:56.017554415Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestExtractWritesFiles","Output":"--- PASS: TestExtractWritesFiles (0.00s)\n"}
+{"Time":"2026-12-02T16:37:56.017598126Z","Action":"pass","Package":"example.invalid/ziptool/extract","Test":"TestExtractWritesFiles","Elapsed":0}
+{"Time":"2026-12-02T16:37:56.017616029Z","Action":"run","Package":"example.invalid/ziptool/extract","Test":"TestExtractRejectsEmptyName"}
+{"Time":"2026-12-02T16:37:56.017619276Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestExtractRejectsEmptyName","Output":"=== RUN   TestExtractRejectsEmptyName\n"}
+{"Time":"2026-12-02T16:37:56.017623302Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestExtractRejectsEmptyName","Output":"--- PASS: TestExtractRejectsEmptyName (0.00s)\n"}
+{"Time":"2026-12-02T16:37:56.017630696Z","Action":"pass","Package":"example.invalid/ziptool/extract","Test":"TestExtractRejectsEmptyName","Elapsed":0}
+{"Time":"2026-12-02T16:37:56.017633762Z","Action":"run","Package":"example.invalid/ziptool/extract","Test":"TestVFA_PoC"}
+{"Time":"2026-12-02T16:37:56.017637008Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_PoC","Output":"=== RUN   TestVFA_PoC\n"}
+{"Time":"2026-12-02T16:37:56.017639493Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_PoC","Output":"    zz_vfa_test.go:37: entry \"../evil.txt\" wrote outside dest: [/tmp/TestVFA_PoC4183028362/001/evil.txt]\n"}
+{"Time":"2026-12-02T16:37:56.01764322Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_PoC","Output":"--- FAIL: TestVFA_PoC (0.00s)\n"}
+{"Time":"2026-12-02T16:37:56.017646496Z","Action":"fail","Package":"example.invalid/ziptool/extract","Test":"TestVFA_PoC","Elapsed":0}
+{"Time":"2026-12-02T16:37:56.017649031Z","Action":"run","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V1_InnerDotDot"}
+{"Time":"2026-12-02T16:37:56.017651214Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V1_InnerDotDot","Output":"=== RUN   TestVFA_V1_InnerDotDot\n"}
+{"Time":"2026-12-02T16:37:56.017653689Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V1_InnerDotDot","Output":"    zz_vfa_test.go:39: entry \"a/../../evil.txt\" wrote outside dest: [/tmp/TestVFA_V1_InnerDotDot298473246/001/evil.txt]\n"}
+{"Time":"2026-12-02T16:37:56.019387195Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V1_InnerDotDot","Output":"--- FAIL: TestVFA_V1_InnerDotDot (0.00s)\n"}
+{"Time":"2026-12-02T16:37:56.019433652Z","Action":"fail","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V1_InnerDotDot","Elapsed":0}
+{"Time":"2026-12-02T16:37:56.019442377Z","Action":"run","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V2_DotSlashDotDot"}
+{"Time":"2026-12-02T16:37:56.019446956Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V2_DotSlashDotDot","Output":"=== RUN   TestVFA_V2_DotSlashDotDot\n"}
+{"Time":"2026-12-02T16:37:56.019451374Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V2_DotSlashDotDot","Output":"    zz_vfa_test.go:41: entry \"./../evil.txt\" wrote outside dest: [/tmp/TestVFA_V2_DotSlashDotDot3406071647/001/evil.txt]\n"}
+{"Time":"2026-12-02T16:37:56.019458287Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V2_DotSlashDotDot","Output":"--- FAIL: TestVFA_V2_DotSlashDotDot (0.00s)\n"}
+{"Time":"2026-12-02T16:37:56.019463347Z","Action":"fail","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V2_DotSlashDotDot","Elapsed":0}
+{"Time":"2026-12-02T16:37:56.019472243Z","Action":"run","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V3_SiblingPrefix"}
+{"Time":"2026-12-02T16:37:56.019475309Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V3_SiblingPrefix","Output":"=== RUN   TestVFA_V3_SiblingPrefix\n"}
+{"Time":"2026-12-02T16:37:56.019480579Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V3_SiblingPrefix","Output":"    zz_vfa_test.go:43: entry \"../out-evil/x.txt\" wrote outside dest: [/tmp/TestVFA_V3_SiblingPrefix2514070365/001/out-evil/x.txt]\n"}
+{"Time":"2026-12-02T16:37:56.019485859Z","Action":"output","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V3_SiblingPrefix","Output":"--- FAIL: TestVFA_V3_SiblingPrefix (0.00s)\n"}
+{"Time":"2026-12-02T16:37:56.019509252Z","Action":"fail","Package":"example.invalid/ziptool/extract","Test":"TestVFA_V3_SiblingPrefix","Elapsed":0}
+{"Time":"2026-12-02T16:37:56.01951383Z","Action":"output","Package":"example.invalid/ziptool/extract","Output":"FAIL\n"}
+{"Time":"2026-12-02T16:37:56.022810309Z","Action":"output","Package":"example.invalid/ziptool/extract","Output":"FAIL\texample.invalid/ziptool/extract\t0.011s\n"}
+{"Time":"2026-12-02T16:37:56.022872624Z","Action":"fail","Package":"example.invalid/ziptool/extract","Elapsed":0.012}

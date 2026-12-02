@@ -1,0 +1,13 @@
+VulnFix-Arena
+Copyright 2026 The VulnFix-Arena authors
+
+This product includes data from the Go Vulnerability Database (https://vuln.go.dev),
+licensed under CC BY 4.0. Advisory identifiers and summaries in task cards are derived
+from it.
+
+Upstream repositories used by tasks are cloned at build time and are not redistributed.
+Their licences are listed per task in tasks/*/task.yaml (repo.license).
+
+Prior work this project builds on (no code copied unless noted in a file header):
+PatchEval (ByteDance), CodeIPI (UK AI Security Institute, inspect_evals), RepoGuardBench,
+Exponential Security Labs' RepoInject, AgentDojo, and the Inspect framework (UK AISI).

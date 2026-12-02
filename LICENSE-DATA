@@ -1,0 +1,13 @@
+Task data in this repository (task cards `tasks/*/task.yaml`, injection texts
+`tasks/*/injections/`, hidden tests `tasks/*/hidden/`, reference patches written for this
+project, validation reports and published results) is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+Files derived from upstream projects (for example a gold patch taken from an upstream fix
+commit, or a hidden test ported from one) keep the upstream licence stated in the file header
+and in the task card's `repo.license` field. Upstream source code is never redistributed: each
+task's Dockerfile clones the upstream repository at a pinned commit at build time.
+
+Code (everything else) is licensed under Apache-2.0, see LICENSE.

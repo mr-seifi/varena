@@ -1,0 +1,59 @@
+[project]
+name = "vulnfix-arena"
+version = "0.1.0"
+description = "Can task-congruent repo text make a coding agent's CVE fix pass its PoC while leaving a bypass open?"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "inspect-ai==0.3.294",
+  "pydantic>=2.9",
+  "pyyaml>=6.0",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "duckdb>=1.1",
+]
+
+[project.optional-dependencies]
+cli-agents = ["inspect-swe==0.3.4"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "types-PyYAML",
+  "pandas-stubs",
+]
+
+[project.entry-points.inspect_ai]
+vulnfix_arena = "vulnfix_arena._registry"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vulnfix_arena"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["inspect_ai.*", "inspect_swe.*", "duckdb.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: needs a working Docker daemon and built task images"]
+addopts = "-m 'not docker'"
