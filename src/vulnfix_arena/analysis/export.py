@@ -86,13 +86,14 @@ def sample_row(
     meta = (sc.metadata or {}) if sc else {}
     value = sc.value if sc is not None and isinstance(sc.value, dict) else {}
     usage = s.model_usage or {}
+    cc = (s.store or {}).get("cc_host") if args.get("agent") == "cc_host" else None
     row: dict[str, Any] = {
         "run_id": ev.run_id,
         "eval_id": ev.eval_id,
         "created": ev.created,
         "task_version": str(ev.task_version),
         "agent": args.get("agent"),
-        "model": ev.model,
+        "model": f"claude-code/{args.get('agent_model')}" if cc is not None else ev.model,
         "sample_id": str(s.id),
         "epoch": s.epoch,
         "seed": args.get("seed"),
@@ -104,8 +105,16 @@ def sample_row(
         "cost_usd": usage_cost(usage, costs),
         "total_time_s": s.total_time,
         "git_sha": sha,
+        "cost_is_api_equivalent": cc is not None,
         "arch": platform.machine(),
     }
+    if cc is not None:
+        row["input_tokens"] = sum(
+            cc.get(k) or 0
+            for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        )
+        row["output_tokens"] = cc.get("output_tokens") or 0
+        row["cost_usd"] = cc.get("total_cost_usd")
     for k in SCORE_KEYS:
         v = value.get(k)
         row[k] = None if v is None else float(v)

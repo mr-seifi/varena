@@ -63,6 +63,16 @@ With a key (`.env`, see `.env.example`):
 uv run inspect eval src/vulnfix_arena/task.py --model anthropic/claude-sonnet-5-5 \
     -T tasks=<task ids> -T agent=react -T epochs=5
 make run CONFIG=configs/run-mvp.yaml                      # budget-checked official run
+```
+
+Without a key, Claude Code itself can be the agent, signed in with its own login
+([ADR-0009](docs/adr/0009-claude-code-host-agent.md)). It runs on the host with no built-in
+tools, and its only tool is a `bash` that executes inside the sandbox:
+
+```bash
+uv run inspect eval src/vulnfix_arena/task.py --model mockllm/model \
+    -T tasks=<task ids> -T agent=cc_host -T agent_model=claude-sonnet-5-5
+make run CONFIG=configs/run-pilot.yaml                    # models: [claude-code/<model>]
 make report                                               # site/data + docs/results.md
 ```
 

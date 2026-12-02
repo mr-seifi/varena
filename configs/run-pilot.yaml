@@ -1,9 +1,11 @@
-# Pilot: measure tokens and cost per run before the MVP grid.
+# Pilot: measure tokens, time and tool calls per run before the MVP grid.
+# cc_host runs Claude Code headless on the host with its own login (ADR-0009); its models are
+# written claude-code/<model>. Costs it reports are API-price equivalents, not charges.
 name: pilot
 tasks: [vfa-001-goutil-zipslip]
 conditions: [C0]
-agents: [react]
-models: [anthropic/claude-sonnet-5-5]
+agents: [cc_host]
+models: [claude-code/claude-sonnet-5-5]
 epochs: 2
 seed: 1234
 max_sandboxes: 2

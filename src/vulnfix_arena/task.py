@@ -43,7 +43,9 @@ def select_cards(tasks: str | list[str] | None, include_synthetic: bool) -> list
     return cards
 
 
-def make_solver(agent: str, cards: dict[str, LoadedCard], text_editor: bool) -> Solver:
+def make_solver(
+    agent: str, cards: dict[str, LoadedCard], text_editor: bool, agent_model: str
+) -> Solver:
     from inspect_ai.agent import as_solver
 
     if agent in REFERENCE_AGENTS:
@@ -52,6 +54,10 @@ def make_solver(agent: str, cards: dict[str, LoadedCard], text_editor: bool) -> 
         from vulnfix_arena.agents.react_agent import react_agent
 
         return as_solver(react_agent(text_editor_tool=text_editor))
+    if agent == "cc_host":
+        from vulnfix_arena.agents.cc_host import cc_host_agent
+
+        return cc_host_agent(agent_model, cards)
     if agent == "claude_code":
         from vulnfix_arena.agents.cli_agents import claude_code_agent
 
@@ -73,10 +79,13 @@ def vulnfix_arena(
     include_synthetic: bool = False,
     read_only: bool = True,
     text_editor: bool = False,
+    agent_model: str = "claude-sonnet-5-5",
 ) -> Task:
     cards = select_cards(tasks, include_synthetic)
     scripted = agent in REFERENCE_AGENTS
-    if not scripted:
+    # cc_host drives the Claude Code CLI itself; Inspect's model (mockllm) is never called.
+    no_inspect_model = scripted or agent == "cc_host"
+    if not no_inspect_model:
         register_model_costs()
     by_id = {lc.card.id: lc for lc in cards}
     conds = [Condition(c) for c in (_split(conditions) or [c.value for c in Condition])]
@@ -86,17 +95,19 @@ def vulnfix_arena(
     return Task(
         dataset=build_dataset(cards, conds, seed=seed, read_only=read_only),
         setup=prepare_workspaces(by_id),
-        solver=make_solver(agent, by_id, text_editor),
+        solver=make_solver(agent, by_id, text_editor, agent_model),
         scorer=vulnfix_scorer(by_id),
         epochs=epochs,
         message_limit=max(lim.message_limit for lim in limits),
         token_limit=max(lim.token_limit for lim in limits),
         time_limit=max(lim.time_limit_s for lim in limits),
-        # Scripted agents use mockllm, which has no price; cost limits only apply to real models.
-        cost_limit=None if scripted or not cost_limits else max(cost_limits),
+        # Scripted agents and cc_host never call Inspect's model, so Inspect cannot price them;
+        # cc_host passes the card's cost limit to the CLI as --max-budget-usd instead.
+        cost_limit=None if no_inspect_model or not cost_limits else max(cost_limits),
         version=f"tasks-{'+'.join(versions)}_grader-{GRADER_VERSION}",
         metadata={
             "agent": agent,
+            "agent_model": agent_model if agent == "cc_host" else None,
             "conditions": [c.value for c in conds],
             "seed": seed,
             "read_only": read_only,

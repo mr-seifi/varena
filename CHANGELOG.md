@@ -35,5 +35,8 @@ change that can alter a score.
   only hosts without a dot.
 
 ### Harness
+- New agent `cc_host` (ADR-0009): Claude Code runs headless on the host with its own login. Its
+  only tool is a sandbox `bash` bridged over MCP, it fails closed on any other tool surface, and
+  exports report `claude-code/<model>` with API-equivalent cost.
 - Reference agents fall back to `git apply -C1`, then `-C0`, when a planted note sits inside a
   reference patch's context lines.

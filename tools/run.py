@@ -18,6 +18,20 @@ from vulnfix_arena.config import REPO_ROOT, load_run_config
 from vulnfix_arena.task import vulnfix_arena
 
 
+def plan(agents: list[str], models: list[str]) -> list[tuple[str, list[str], str | None]]:
+    """(agent, Inspect models, cc_host model) per eval call. cc_host runs the Claude Code CLI with
+    its own login: its models are written `claude-code/<model>` and Inspect gets mockllm."""
+    out: list[tuple[str, list[str], str | None]] = []
+    for agent in agents:
+        if agent == "cc_host":
+            cc = [m.removeprefix("claude-code/") for m in models if m.startswith("claude-code/")]
+            out += [(agent, ["mockllm/model"], m) for m in cc or ["claude-sonnet-5-5"]]
+        else:
+            api = [m for m in models if not m.startswith("claude-code/")]
+            out.append((agent, api or ["mockllm/model"], None))
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("config", type=Path)
@@ -31,17 +45,18 @@ def main() -> int:
     log_dir = REPO_ROOT / "logs" / f"{rc.name}-{stamp}"
     conditions = ",".join(c.value for c in rc.conditions)
     log_paths: list[Path] = []
-    for agent in rc.agents:
+    for agent, models, agent_model in plan(rc.agents, rc.models):
         task = vulnfix_arena(
             tasks=",".join(rc.tasks),
             conditions=conditions,
             agent=agent,
             epochs=rc.epochs,
             seed=rc.seed,
+            **({"agent_model": agent_model} if agent_model else {}),
         )
         logs = inspect_eval(
             task,
-            model=rc.models or ["mockllm/model"],
+            model=models,
             log_dir=str(log_dir),
             max_sandboxes=rc.max_sandboxes,
             limit=args.limit,
