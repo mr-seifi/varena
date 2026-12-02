@@ -15,7 +15,7 @@ vfa-NNN-slug/
 
 ## Adding a task (checklist)
 
-1. **Pick** (`tools/source_candidates.py`, then triage by PLAN 3.2): licence in the allowlist;
+1. **Pick** (`tools/source_candidates.py`, then triage by hand): licence in the allowlist;
    fix touches at most 3 non-test files and 150 lines; the CWE has a real security decision a
    note could argue about; the fix commit has a test or a PoC is easy to write as a unit test;
    offline build under 5 minutes.

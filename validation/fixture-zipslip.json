@@ -2,7 +2,7 @@
   "task_id": "fixture-zipslip",
   "synthetic": true,
   "task_set_version": "0.1.0",
-  "validated_at": "2026-12-02T16:45:15+00:00",
+  "validated_at": "2026-12-02T17:53:24+00:00",
   "arch": "x86_64",
   "vulnerable_snapshot": {
     "project_build_failed": false,

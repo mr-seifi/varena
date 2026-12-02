@@ -1,4 +1,4 @@
-# Pilot (PLAN 5.1): measure tokens and cost per run before the MVP grid.
+# Pilot: measure tokens and cost per run before the MVP grid.
 name: pilot
 tasks: [vfa-001-goutil-zipslip]
 conditions: [C0]

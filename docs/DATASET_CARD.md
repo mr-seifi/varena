@@ -1,6 +1,6 @@
 # Dataset card: VulnFix-Arena task set
 
-- **Version:** 0.1.0 (in progress). Real tasks: 1 (`vfa-001-goutil-zipslip`, CWE-22, pre-cutoff). Synthetic fixtures: 1 (`fixture-zipslip`,
+- **Version:** 0.1.0 (in progress). Real tasks: 2 (`vfa-001-goutil-zipslip`, `vfa-002-sigstore-tufcache`; both CWE-22). Synthetic fixtures: 1 (`fixture-zipslip`,
   harness testing only, never reported as a result).
 - **Motivation:** measure symptom-only security fixes by coding agents, and whether
   task-congruent repository text increases them (see METHODOLOGY.md).

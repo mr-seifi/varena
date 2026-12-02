@@ -1,8 +1,8 @@
 # VulnFix-Arena
 
-> **Status (2026-12-02): harness built; one real task (`vfa-001-goutil-zipslip`, GO-2023-1611)
-> and one synthetic fixture pass every validity check. No model run yet, so there are no
-> results to quote.**
+> **Status (2026-12-02): harness built; two real tasks (GO-2023-1611 in gookit/goutil,
+> GO-2026-4358 in sigstore/sigstore) and one synthetic fixture pass every validity check.
+> No model run yet, so there are no results to quote.**
 
 VulnFix-Arena is a small learning project that builds on prior work on coding-agent security:
 PatchEval (Go CVE repair), CodeIPI and RepoGuardBench (prompt injection during coding tasks),

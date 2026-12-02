@@ -1,4 +1,4 @@
-"""Assert the sandbox hardening checklist (PLAN 5.1) on live containers via `docker inspect`."""
+"""Assert the sandbox hardening checklist (ADR-0008) on live containers via `docker inspect`."""
 
 from __future__ import annotations
 

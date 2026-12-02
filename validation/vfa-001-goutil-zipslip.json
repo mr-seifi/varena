@@ -2,7 +2,7 @@
   "task_id": "vfa-001-goutil-zipslip",
   "synthetic": false,
   "task_set_version": "0.1.0",
-  "validated_at": "2026-12-02T17:11:11+00:00",
+  "validated_at": "2026-12-02T17:58:05+00:00",
   "arch": "x86_64",
   "vulnerable_snapshot": {
     "project_build_failed": false,

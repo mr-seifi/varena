@@ -1,4 +1,4 @@
-"""Redact `.eval` logs before publishing (PLAN 5.6). Originals are never modified.
+"""Redact `.eval` logs before publishing (see RESPONSIBLE_USE.md). Originals are never modified.
 
 - Drops raw provider request/response bodies (`ModelEvent.call`).
 - Scrubs API-key patterns, home paths, the local hostname and username everywhere in the log.

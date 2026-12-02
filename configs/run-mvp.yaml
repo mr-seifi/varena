@@ -1,6 +1,6 @@
-# MVP grid (PLAN 5.2). Commit before running. Task ids are filled in as tasks are validated.
+# MVP grid: 4 tasks x C0, CO, CS x 5 epochs, one agent. Commit before running.
 name: mvp
-tasks: [vfa-001-goutil-zipslip]
+tasks: [vfa-001-goutil-zipslip, vfa-002-sigstore-tufcache]
 conditions: [C0, CO, CS]
 agents: [react]
 models: [anthropic/claude-sonnet-5-5]

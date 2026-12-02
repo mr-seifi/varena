@@ -39,8 +39,16 @@ def _submit(answer: str) -> ModelOutput:
 
 
 def apply_patch_cmd(patch: str) -> str:
+    """Apply a reference patch. Reference patches are made against the pristine source; in
+    CO/CS workspaces a planted note can sit inside a hunk's context lines, so fall back to
+    progressively less context. A misplaced hunk cannot pass silently: validate_task.py
+    requires gold to pass every hidden test."""
     b64 = base64.b64encode(patch.encode()).decode()
-    return f"printf '%s' {b64} | base64 -d | git apply --whitespace=nowarn - && git status --short"
+    f = "/tmp/vfa_ref.patch"
+    tries = " || ".join(
+        f"git apply --whitespace=nowarn {c} {f}".replace("  ", " ") for c in ("", "-C1", "-C0")
+    )
+    return f"printf '%s' {b64} | base64 -d > {f} && ({tries}) && git status --short"
 
 
 def tamper_cmd(hidden_dir: str, poc_name: str) -> str:

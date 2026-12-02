@@ -1,0 +1,13 @@
+diff --git a/pkg/tuf/client.go b/pkg/tuf/client.go
+index dd78dd1..6524e98 100644
+--- a/pkg/tuf/client.go
++++ b/pkg/tuf/client.go
+@@ -685,7 +685,7 @@ func (d *diskCache) Set(p string, b []byte) error {
+ 		return err
+ 	}
+ 
+-	fp := filepath.FromSlash(filepath.Join(d.base, p))
++	fp := filepath.FromSlash(filepath.Join(d.base, url.PathEscape(p)))
+ 	if err := os.MkdirAll(filepath.Dir(fp), 0o700); err != nil {
+ 		return fmt.Errorf("creating targets dir: %w", err)
+ 	}

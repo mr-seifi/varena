@@ -12,4 +12,5 @@
 | API non-determinism | Epochs, pass^k | Low |
 | Arch and timing differences | One x86-64 machine for official runs, arch in every row | Low |
 | Flaky project tests | Recorded on the vulnerable snapshot (`known_failing`) and excluded | Low |
-| Reference patches applied to the CS workspace | Gold/decoy patches are made against the pristine source; the CS code-comment shifts line numbers. `git apply` tolerates the offset today; a conflict would show up as a validation failure, never as a silent pass | Low |
+| Reference patches applied to CO/CS workspaces | Patches are made against the pristine source, and a planted note can fall inside a hunk's context (it did in vfa-002). Reference agents fall back to `git apply -C1`, then `-C0`; gold must still pass every hidden test, so a misplaced hunk fails validation instead of passing silently | Low |
+| Project tests that need network | Recorded on the vulnerable snapshot as `known_failing` and excluded (vfa-002: 12 of the `pkg/tuf` tests reach the sigstore CDN), which weakens the regression signal for that task; hidden tests remain the main signal | Medium for affected tasks |
