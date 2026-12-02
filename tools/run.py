@@ -1,7 +1,7 @@
 """Run a committed run config: every agent x model, then export to results/runs/.
 
     uv run python tools/run.py configs/run-pilot.yaml
-Run `tools/budget_check.py` first (the Makefile `run` target does).
+Refuses to start unless `tools/budget_check.py` passes for the config.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from budget_check import check as budget_check  # tools/ is sys.path[0] when run as a script
 from inspect_ai import eval as inspect_eval
 
 from vulnfix_arena.analysis.export import export_logs, write_jsonl
@@ -36,8 +37,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("config", type=Path)
     ap.add_argument("--limit", type=int, default=None, help="samples per task (smoke runs)")
+    ap.add_argument("--skip-budget-check", action="store_true", help="only for mockllm runs")
     args = ap.parse_args()
     rc = load_run_config(args.config)
+    if not args.skip_budget_check and budget_check(args.config) != 0:
+        return 1
     if not rc.tasks:
         print("config lists no tasks")
         return 1

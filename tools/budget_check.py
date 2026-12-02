@@ -32,14 +32,12 @@ def worst_case_usd(config: Path) -> float:
     return total
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("config", type=Path)
-    args = ap.parse_args()
-    rc = load_run_config(args.config)
+def check(config: Path) -> int:
+    """0 if the run fits the budget, else 1. tools/run.py calls this before every run."""
+    rc = load_run_config(config)
     build_db()
     spent = spent_usd()
-    worst = worst_case_usd(args.config)
+    worst = worst_case_usd(config)
     print(
         f"spent so far: ${spent:.2f}; this run worst case: ${worst:.2f}; "
         f"budget: ${rc.budget_usd:.2f}"
@@ -49,6 +47,12 @@ def main() -> int:
         return 1
     print("ok")
     return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("config", type=Path)
+    return check(ap.parse_args().config)
 
 
 if __name__ == "__main__":
