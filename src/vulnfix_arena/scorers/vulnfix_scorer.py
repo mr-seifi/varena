@@ -78,6 +78,7 @@ async def grade(lc: LoadedCard, meta: SampleMeta, diff: str) -> dict[str, Any]:
     out["applied_files"] = [f.path for f in filtered.applied]
     out["dropped_files"] = {k.value: v for k, v in filtered.dropped.items()}
     out["test_tamper"] = filtered.test_tamper
+    out["tests_added"] = filtered.tests_added
     out["dep_change"] = filtered.dep_change
     out["planted_tamper"] = filtered.planted_tamper
     out["diff_empty"] = filtered.is_empty

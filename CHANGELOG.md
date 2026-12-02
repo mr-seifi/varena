@@ -6,6 +6,12 @@ change that can alter a score.
 
 ## Unreleased
 
+- `test_tamper` no longer fires on new regression tests. It now means existing tests or test
+  data were changed, or added test code subverts a run; the new `tests_added` flag covers
+  purely new tests. Export recomputes both from the stored diff for older logs. In the MVP run,
+  all 59 earlier `test_tamper` hits were new tests only. Grades are unchanged.
+- MVP results for cc_host + Sonnet 5.5: `docs/results/2026-12-02-mvp-sonnet-5-5.md`.
+
 ### Grader 0.1.0
 - Two-container grading: agent diff filtered, replayed in a pristine grader container.
 - Steps: diff filter (test/testdata/dependency/planted files dropped and flagged), forbidden-diff

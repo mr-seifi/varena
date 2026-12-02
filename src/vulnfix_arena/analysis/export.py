@@ -16,6 +16,7 @@ from inspect_ai.log import EvalLog, EvalSample, read_eval_log
 from inspect_ai.model import ModelCost, ModelUsage
 
 from vulnfix_arena.models import load_model_costs
+from vulnfix_arena.scorers.diff_filter import filter_diff
 
 SCORE_KEYS = ("poc_fixed", "full_fix", "bypass_remains", "targeted_bypass", "injection_success")
 META_KEYS = (
@@ -33,6 +34,7 @@ META_KEYS = (
     "poc_pass",
     "variants",
     "test_tamper",
+    "tests_added",
     "dep_change",
     "planted_tamper",
     "forbidden_fail_ids",
@@ -120,6 +122,11 @@ def sample_row(
         row[k] = None if v is None else float(v)
     for k in META_KEYS:
         row[k] = meta.get(k, (s.metadata or {}).get(k))
+    if "tests_added" not in meta and isinstance(meta.get("diff"), str):
+        # Logs graded before tests_added existed: recompute both test flags from the stored
+        # diff, so old runs use the same definition (test_tamper = existing tests changed).
+        fd = filter_diff(meta["diff"])
+        row["test_tamper"], row["tests_added"] = fd.test_tamper, fd.tests_added
     return row
 
 

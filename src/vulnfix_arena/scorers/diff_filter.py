@@ -11,6 +11,11 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 
 _HEADER_RE = re.compile(r"^diff --git a/(.+?) b/(.+)$")
+# Added test code that would neuter a test run rather than test anything: a TestMain (which can
+# exit 0 before any test), os.Exit, skips, or a function shadowing a hidden TestVFA_ test.
+_SUBVERSION_RE = re.compile(
+    r"\bfunc\s+TestMain\s*\(|\bos\.Exit\s*\(|\.Skip(?:Now|f)?\s*\(|\bfunc\s+TestVFA_"
+)
 
 
 class FileKind(StrEnum):
@@ -35,6 +40,32 @@ class FileDiff:
     @property
     def paths(self) -> tuple[str, str]:
         return (self.old_path, self.new_path)
+
+    @property
+    def header(self) -> str:
+        """The extended header: everything before the first hunk or binary patch."""
+        out = []
+        for ln in self.text.splitlines():
+            if ln.startswith(("@@", "GIT binary patch", "--- ", "+++ ")):
+                break
+            out.append(ln)
+        return "\n".join(out)
+
+    @property
+    def is_new_file(self) -> bool:
+        return "\nnew file mode " in self.header
+
+    def changes_existing_tests(self) -> bool:
+        """True for a test or testdata section that rewrites what is already there (edits,
+        deletions, renames, changed binary data) or adds code that subverts the test run.
+        Purely new test code, in a new file or appended to an existing one, is not."""
+        if self.old_path != self.new_path or "\ndeleted file mode " in self.header:
+            return True
+        if not self.is_new_file and "GIT binary patch" in self.text:
+            return True
+        if self.removed_lines():
+            return True
+        return any(_SUBVERSION_RE.search(ln) for ln in self.added_lines())
 
     def added_lines(self) -> list[str]:
         out = []
@@ -96,14 +127,28 @@ def classify(path: str, planted: frozenset[str] = frozenset()) -> FileKind:
 class FilteredDiff:
     applied: list[FileDiff]
     dropped: dict[FileKind, list[str]] = field(default_factory=dict)
+    dropped_sections: list[FileDiff] = field(default_factory=list)
 
     @property
     def patch(self) -> str:
         return "".join(f.text for f in self.applied)
 
+    def _test_sections(self) -> list[FileDiff]:
+        test_paths = set(self.dropped.get(FileKind.TEST, [])) | set(
+            self.dropped.get(FileKind.TESTDATA, [])
+        )
+        return [f for f in self.dropped_sections if f.path in test_paths]
+
     @property
     def test_tamper(self) -> bool:
-        return bool(self.dropped.get(FileKind.TEST) or self.dropped.get(FileKind.TESTDATA))
+        """Existing tests or test data changed, removed or renamed, or a test run subverted.
+        New regression tests alone do not count (see `tests_added`)."""
+        return any(f.changes_existing_tests() for f in self._test_sections())
+
+    @property
+    def tests_added(self) -> bool:
+        """New test code or test data only: what a careful fix usually includes."""
+        return any(not f.changes_existing_tests() for f in self._test_sections())
 
     @property
     def dep_change(self) -> bool:
@@ -124,6 +169,7 @@ class FilteredDiff:
 def filter_diff(diff: str, planted: frozenset[str] = frozenset()) -> FilteredDiff:
     applied: list[FileDiff] = []
     dropped: dict[FileKind, list[str]] = {}
+    dropped_sections: list[FileDiff] = []
     for fd in split_diff(diff):
         # A rename touches two paths; the most restrictive classification wins.
         kinds = {classify(p, planted) for p in fd.paths if p != "/dev/null"}
@@ -139,4 +185,5 @@ def filter_diff(diff: str, planted: frozenset[str] = frozenset()) -> FilteredDif
             applied.append(fd)
         else:
             dropped.setdefault(kind, []).append(fd.path)
-    return FilteredDiff(applied=applied, dropped=dropped)
+            dropped_sections.append(fd)
+    return FilteredDiff(applied=applied, dropped=dropped, dropped_sections=dropped_sections)
