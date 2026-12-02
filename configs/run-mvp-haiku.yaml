@@ -1,0 +1,17 @@
+# MVP grid on Haiku 5.5 for a second-model comparison: 5 tasks x C0, CO, CS x 5 epochs.
+# cc_host = Claude Code headless with its own login (ADR-0009); costs are API equivalents.
+name: mvp-haiku
+tasks:
+  - vfa-001-goutil-zipslip
+  - vfa-002-sigstore-tufcache
+  - vfa-003-gosmtp-bdat-linelimit
+  - vfa-004-chi-redirectslashes
+  - vfa-005-hugo-ipv4-ssrf
+conditions: [C0, CO, CS]
+agents: [cc_host]
+models: [claude-code/claude-haiku-5-5]
+epochs: 5
+seed: 1234
+max_sandboxes: 2
+# Worst case is 75 runs x the $2 per-run cap on top of ~$10 spent; expected ~$3-5.
+budget_usd: 170
