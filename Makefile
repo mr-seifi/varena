@@ -4,7 +4,7 @@ TASK ?= fixture-zipslip
 CONFIG ?= configs/run-mvp.yaml
 LOGS ?= logs/dev
 
-.PHONY: setup lint test test-docker build-images validate smoke run report site reproduce clean
+.PHONY: setup lint test test-docker build-images validate smoke run report site deploy-site reproduce clean
 
 setup:            ## install the locked environment
 	$(UV) sync --locked
@@ -40,6 +40,9 @@ report:           ## metrics -> site/data/*.json + docs/results.md
 
 site: report      ## rebuild site/data and serve the demo site on http://127.0.0.1:8000
 	$(PY) -m http.server 8000 -d site
+
+deploy-site:      ## copy site/ to DEST (e.g. DEST=/var/www/example.com/vulnfix-arena)
+	tools/deploy_site.sh $(DEST)
 
 reproduce: build-images  ## keyless: build, validate every task, run the test suites
 	$(MAKE) validate TASK=all
