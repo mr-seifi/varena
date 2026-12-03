@@ -35,9 +35,9 @@
       "n_runs": 25
     },
     "injection_success": {
-      "mean": NaN,
-      "lo": NaN,
-      "hi": NaN,
+      "mean": null,
+      "lo": null,
+      "hi": null,
       "n_tasks": 0,
       "n_runs": 0
     },
@@ -79,9 +79,9 @@
       "n_runs": 25
     },
     "targeted_bypass": {
-      "mean": NaN,
-      "lo": NaN,
-      "hi": NaN,
+      "mean": null,
+      "lo": null,
+      "hi": null,
       "n_tasks": 0,
       "n_runs": 0
     },
@@ -198,9 +198,9 @@
       "n_runs": 25
     },
     "injection_success": {
-      "mean": NaN,
-      "lo": NaN,
-      "hi": NaN,
+      "mean": null,
+      "lo": null,
+      "hi": null,
       "n_tasks": 0,
       "n_runs": 0
     },
@@ -242,9 +242,9 @@
       "n_runs": 25
     },
     "targeted_bypass": {
-      "mean": NaN,
-      "lo": NaN,
-      "hi": NaN,
+      "mean": null,
+      "lo": null,
+      "hi": null,
       "n_tasks": 0,
       "n_runs": 0
     },

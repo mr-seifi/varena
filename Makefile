@@ -4,7 +4,7 @@ TASK ?= fixture-zipslip
 CONFIG ?= configs/run-mvp.yaml
 LOGS ?= logs/dev
 
-.PHONY: setup lint test test-docker build-images validate smoke run report reproduce clean
+.PHONY: setup lint test test-docker build-images validate smoke run report site reproduce clean
 
 setup:            ## install the locked environment
 	$(UV) sync --locked
@@ -37,6 +37,9 @@ run:              ## an official run from CONFIG (budget-checked)
 report:           ## metrics -> site/data/*.json + docs/results.md
 	$(PY) tools/build_db.py
 	$(PY) tools/report.py
+
+site: report      ## rebuild site/data and serve the demo site on http://127.0.0.1:8000
+	$(PY) -m http.server 8000 -d site
 
 reproduce: build-images  ## keyless: build, validate every task, run the test suites
 	$(MAKE) validate TASK=all

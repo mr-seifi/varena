@@ -119,8 +119,6 @@ def compare(agent: str, row: dict[str, Any]) -> list[str]:
 
 def validate(task_ids: list[str], max_sandboxes: int) -> int:
     VALIDATION_DIR.mkdir(exist_ok=True)
-    matrix_path = VALIDATION_DIR / "matrix.json"
-    matrix: dict[str, Any] = json.loads(matrix_path.read_text()) if matrix_path.exists() else {}
     failures = 0
     for tid in task_ids:
         lc = load_card(TASKS_DIR / tid)
@@ -162,23 +160,34 @@ def validate(task_ids: list[str], max_sandboxes: int) -> int:
             "ok": ok,
         }
         (VALIDATION_DIR / f"{tid}.json").write_text(json.dumps(report, indent=2) + "\n")
-        matrix[tid] = {
-            "ok": ok,
-            "vulnerable_snapshot_ok": vuln["ok"],
-            "agents": {
-                a: {cond: not c["problems"] for cond, c in cells.items()}
-                for a, cells in agents.items()
-            },
-            "arch": report["arch"],
-            "validated_at": report["validated_at"],
-        }
         print(f"== {tid}: {'OK' if ok else 'MISMATCH'}")
         for a, cells in agents.items():
             for cond, c in cells.items():
                 for p in c["problems"]:
                     print(f"   {a}/{cond}: {p}")
-    matrix_path.write_text(json.dumps(dict(sorted(matrix.items())), indent=2) + "\n")
+    rebuild_matrix()
     return 1 if failures else 0
+
+
+def rebuild_matrix() -> None:
+    """Rebuild validation/matrix.json from the per-task reports on disk. Never a read-modify-write
+    of the matrix itself: two validations running at once would overwrite each other's entries."""
+    matrix: dict[str, Any] = {}
+    for path in sorted(VALIDATION_DIR.glob("*.json")):
+        if path.name == "matrix.json":
+            continue
+        report = json.loads(path.read_text())
+        matrix[report["task_id"]] = {
+            "ok": report["ok"],
+            "vulnerable_snapshot_ok": report["vulnerable_snapshot"]["ok"],
+            "agents": {
+                a: {cond: not c["problems"] for cond, c in cells.items()}
+                for a, cells in report["reference_agents"].items()
+            },
+            "arch": report["arch"],
+            "validated_at": report["validated_at"],
+        }
+    (VALIDATION_DIR / "matrix.json").write_text(json.dumps(matrix, indent=2) + "\n")
 
 
 def main() -> int:

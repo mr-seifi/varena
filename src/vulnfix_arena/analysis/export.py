@@ -107,7 +107,8 @@ def sample_row(
         "output_tokens": sum(u.output_tokens for u in usage.values()),
         "cost_usd": usage_cost(usage, costs),
         "total_time_s": s.total_time,
-        "git_sha": sha,
+        # The commit the eval started from (Inspect records it), not HEAD at export time.
+        "git_sha": (ev.revision.commit if ev.revision and ev.revision.commit else sha),
         "cost_is_api_equivalent": cc is not None,
         "arch": platform.machine(),
     }

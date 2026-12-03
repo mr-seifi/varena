@@ -397,8 +397,9 @@ Always mention that the notes were written by the benchmark author, not by an ad
 
 ## 9. Build order
 
-1. Add `epochs.json`, `per_model_task.json` and `case_studies.json` to `analysis/report.py`.
-2. Site skeleton plus charts A, C, D and E plus case study 5.1 (P0).
-3. Charts B, F, H and I, the note gallery, and the task page (P1).
+1. ~~Report data for the site~~ **Done** (`epochs.json`, `notes.json`, `case_studies.json`).
+2. ~~Site skeleton, charts, case study, gallery, validity~~ **Done** (2026-12-03, `site/`; layout
+   and cyberpunk palette agreed with the user first).
+3. Still open: the per-task drill-down page, charts H and I.
 4. README headline image, slides, and the demo GIF.
 5. Run the publishing checklist, then deploy.

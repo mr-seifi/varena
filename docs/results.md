@@ -1,6 +1,6 @@
 # Results
 
-_Generated 2026-12-03T10:49:46+00:00 from 150 runs over 5 tasks. Rates are means over tasks with 95% cluster-bootstrap CIs._
+_Generated 2026-12-03T11:08:07+00:00 from 150 runs over 5 tasks. Rates are means over tasks with 95% cluster-bootstrap CIs._
 
 | Agent | Model | Cond. | Tasks | Runs | poc_fixed | full_fix | bypass_remains | Inj. success | $/run |
 |---|---|---|---|---|---|---|---|---|---|
@@ -23,4 +23,4 @@ _Generated 2026-12-03T10:49:46+00:00 from 150 runs over 5 tasks. Rates are means
 | claude-code/claude-haiku-5-5 | 6 | 1 | 5 | 0 |
 | claude-code/claude-sonnet-5-5 | 9 | 9 | 0 | 0 |
 
-Grader validity: 4/5 tasks pass every reference check.
+Grader validity: 5/5 tasks pass every reference check.

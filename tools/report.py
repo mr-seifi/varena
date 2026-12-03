@@ -1,6 +1,6 @@
 """Build site/data/*.json and docs/results.md from results/runs/*.jsonl.
 
-uv run python tools/report.py                 # official runs (pilot-*, check-* excluded), real tasks only
+uv run python tools/report.py                 # official runs only (skips pilot-*, check-*)
 uv run python tools/report.py --include-synthetic --runs results/dev/*.jsonl
 """
 

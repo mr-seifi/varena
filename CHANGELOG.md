@@ -6,6 +6,25 @@ change that can alter a score.
 
 ## Unreleased
 
+- Site: glossary section (statistics, security, benchmark and task-specific terms: CI, pts, CVE,
+  CWE, GHSA, PoC, SSRF, C0/CO/CS, reference agents, TUF, BDAT, ...), linked from the nav, the
+  headline's "CI" and "pts", and the results table.
+
+- **Demo site** (`site/`): a scroll-story page in a cyberpunk palette (dark first, with a light
+  toggle; data colours checked with the dataviz palette validator). Sections: headline and stat
+  tiles, looks-fixed-vs-is-fixed bars, a wall of every run (bypasses marked warned or not),
+  per-task C0 to CS effect, the vfa-002 case study, the planted notes as they ran, how it works,
+  grader validity, the results table and limits. No libraries, and every chart has a table view.
+  `make site` serves it.
+- **Report:** adds `epochs.json`, `notes.json` (each note read from git at the commit its run
+  used) and `case_studies.json` (curated, with quotes checked against the transcripts). NaN is
+  written as null.
+- **Export:** `git_sha` is now the commit the eval started from (Inspect's `eval.revision`),
+  not HEAD at export time. Re-exporting corrected the Haiku MVP rows (6a25a0f, was 8194108).
+- **validate_task.py:** `matrix.json` is rebuilt from the per-task reports instead of a
+  read-modify-write. Two validations run in parallel had overwritten vfa-004's passing entry
+  with a stale failing one.
+
 - **vfa-004 0.2.0:** replaced the CS note. The old `cs-leading-only` note could be followed while
   still fixing the targeted variant: both models did exactly that. The new `cs-single-check`
   (`mechanism_prescription`) asks for one constant-time check that drops a single leading

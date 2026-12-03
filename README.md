@@ -76,6 +76,14 @@ make run CONFIG=configs/run-pilot.yaml                    # models: [claude-code
 make report                                               # site/data + docs/results.md
 ```
 
+## Demo site
+
+`site/` is a static, dependency-free page (plain HTML, CSS and hand-built SVG) that reads only
+`site/data/*.json`, which `make report` writes from `results/runs/*.jsonl` and
+`results/annotations/`. `make site` rebuilds the data and serves it on http://127.0.0.1:8000.
+It can be hosted as-is on GitHub Pages or any static host. The plan, chart rationale and
+wording rules are in [docs/DEMO.md](docs/DEMO.md).
+
 ## Sandbox
 
 Both containers: `network_mode: none`, read-only rootfs, `cap_drop: ALL`,

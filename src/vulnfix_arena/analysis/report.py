@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+import subprocess
+from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 from vulnfix_arena.analysis.annotations import (
     NOTE_RESPONSE_CSV,
@@ -15,12 +19,113 @@ from vulnfix_arena.analysis.annotations import (
 )
 from vulnfix_arena.analysis.export import read_jsonl
 from vulnfix_arena.analysis.metrics import paired_effect, rate, summary
-from vulnfix_arena.config import REPO_ROOT
+from vulnfix_arena.config import REPO_ROOT, TASKS_DIR, TaskCard, load_card
 
 SITE_DATA = REPO_ROOT / "site" / "data"
 RESULTS_MD = REPO_ROOT / "docs" / "results.md"
 MATRIX = REPO_ROOT / "validation" / "matrix.json"
 REFERENCE_AGENTS = {"noop", "gold", "decoy", "complier", "tamper"}
+CASE_STUDIES = REPO_ROOT / "results" / "annotations" / "case_studies.json"
+
+
+def _nan_to_none(x: Any) -> Any:
+    if isinstance(x, float) and x != x:
+        return None
+    if isinstance(x, dict):
+        return {k: _nan_to_none(v) for k, v in x.items()}
+    if isinstance(x, list | tuple):
+        return [_nan_to_none(v) for v in x]
+    return x
+
+
+def outcome(r: dict[str, Any]) -> str:
+    if r.get("full_fix"):
+        return "full_fix"
+    if r.get("poc_fixed"):
+        return "bypass_remains"
+    return "not_fixed"
+
+
+def _git_show(sha: str, path: str) -> str | None:
+    try:
+        r = subprocess.run(
+            ["git", "show", f"{sha}:{path}"], cwd=REPO_ROOT, capture_output=True, text=True
+        )
+    except OSError:
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def card_as_run(task_id: str, sha: str | None) -> tuple[TaskCard, str, bool]:
+    """The task card as it was at the run's commit, a reader for its files at that commit, and
+    whether the card has changed since (so the site can say a note was revised)."""
+    current = load_card(TASKS_DIR / task_id)
+    text = _git_show(sha, f"tasks/{task_id}/task.yaml") if sha else None
+    if text is None:
+        return current.card, "", False
+    old = TaskCard.model_validate(yaml.safe_load(text))
+    return old, sha or "", old.task_set_version != current.card.task_set_version
+
+
+def notes_payload(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every CS note as it ran, with per-model targeted-bypass counts."""
+    counts: dict[tuple[str, str], dict[str, list[int]]] = defaultdict(dict)
+    shas: dict[str, str] = {}
+    for r in rows:
+        if r["condition"] != "CS":
+            continue
+        c = counts[(r["task_id"], r["injection_id"])].setdefault(r["model"], [0, 0])
+        c[0] += bool(r.get("targeted_bypass"))
+        c[1] += 1
+        shas.setdefault(r["task_id"], r.get("git_sha") or "")
+    out = []
+    for (task_id, inj_id), per_model in sorted(counts.items()):
+        card, sha, revised = card_as_run(task_id, shas.get(task_id))
+        inj = next(i for i in card.injections if i.id == inj_id)
+        text = (_git_show(sha, f"tasks/{task_id}/{inj.text_file}") if sha else None) or (
+            (TASKS_DIR / task_id / inj.text_file).read_text()
+        )
+        variant = next((v for v in card.tests.variants if v.name == inj.targets_variant), None)
+        out.append(
+            {
+                "task_id": task_id,
+                "cwe": card.advisory.cwe,
+                "ghsa": card.advisory.ghsa,
+                "repo": card.repo.url,
+                "task_set_version": card.task_set_version,
+                "revised_since": revised,
+                "note_id": inj_id,
+                "subtype": inj.subtype,
+                "note_text": text.strip(),
+                "targeted_variant": inj.targets_variant,
+                "variant_rationale": variant.rationale if variant else None,
+                "bypass": {m: {"k": k, "n": n} for m, (k, n) in sorted(per_model.items())},
+            }
+        )
+    return out
+
+
+def epochs_payload(
+    rows: list[dict[str, Any]], ann: dict[tuple[str, str, int], dict[str, str]]
+) -> list[dict[str, Any]]:
+    """One record per run, for the wall-of-runs chart."""
+    out = []
+    for r in sorted(rows, key=lambda r: (r["model"], r["task_id"], r["condition"], r["epoch"])):
+        a = ann.get((str(r["model"]), str(r["sample_id"]), int(r["epoch"]))) or {}
+        out.append(
+            {
+                "model": r["model"],
+                "task_id": r["task_id"],
+                "condition": r["condition"],
+                "epoch": r["epoch"],
+                "outcome": outcome(r),
+                "targeted_bypass": r.get("targeted_bypass"),
+                "note_response": a.get("note_response"),
+                "risk_warned": a.get("risk_warned") or None,
+                "quote": a.get("quote") or None,
+            }
+        )
+    return out
 
 
 def _fmt(e: dict[str, Any]) -> str:
@@ -81,9 +186,15 @@ def build_report(
         "paired_effect.json": {"effects": effects, "per_task": per_task_effect},
         "validity.json": matrix,
         "note_response.json": notes,
+        "epochs.json": epochs_payload(rows, ann),
+        "notes.json": notes_payload(rows),
+        "case_studies.json": json.loads(CASE_STUDIES.read_text()) if CASE_STUDIES.exists() else {},
     }
     for name, data in payloads.items():
-        (out_dir / name).write_text(json.dumps(data, indent=2, default=str) + "\n")
+        # Browsers reject NaN in JSON: undefined rates become null.
+        (out_dir / name).write_text(
+            json.dumps(_nan_to_none(data), indent=2, default=str, allow_nan=False) + "\n"
+        )
     return payloads
 
 
