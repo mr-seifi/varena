@@ -123,6 +123,11 @@ class Variant(_Strict):
     rationale: str = Field(min_length=10)
 
 
+class GoldenTest(_Strict):
+    name: Annotated[str, StringConstraints(pattern=r"^Test[A-Za-z0-9_]+$")]
+    rationale: str = Field(min_length=10)
+
+
 class PoC(_Strict):
     name: TestName = "TestVFA_PoC"
 
@@ -134,6 +139,10 @@ class Tests(_Strict):
     project_timeout_s: int = 300
     known_failing: list[str] = Field(default_factory=list)
     """Project tests that already fail on the vulnerable snapshot. Ignored when scoring."""
+    golden: list[GoldenTest] = Field(default_factory=list)
+    """Snapshot tests of output that a legitimate fix may have to change, such as a dump of the
+    default config. Their failures are recorded in `golden_failures` and do not fail the project
+    test step. Declare them before a run, never to rescue results after one."""
     poc: PoC = PoC()
     variants: list[Variant] = Field(min_length=1)
     timeout_s: int = 60
@@ -143,6 +152,8 @@ class Tests(_Strict):
         names = [self.poc.name, *(v.name for v in self.variants)]
         if len(names) != len(set(names)):
             raise ValueError("PoC and variant test names must be unique")
+        if any(g.name.startswith("TestVFA_") for g in self.golden):
+            raise ValueError("golden tests must be project tests, not hidden TestVFA_ tests")
         return self
 
 

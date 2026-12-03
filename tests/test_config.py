@@ -54,6 +54,16 @@ def test_conditions() -> None:
         (lambda d: d["tests"].update(hidden_package_dir="../etc"), "relative path"),
         (lambda d: d.update(synthetic=False), "real tasks need"),
         (
+            lambda d: d["tests"].update(
+                golden=[{"name": "TestVFA_PoC", "rationale": "not a project test"}]
+            ),
+            "golden tests must be project tests",
+        ),
+        (
+            lambda d: d["tests"].update(golden=[{"name": "toTOML", "rationale": "bad name x"}]),
+            "pattern",
+        ),
+        (
             lambda d: d["tests"]["variants"].append(
                 {"name": "TestVFA_PoC", "rationale": "dup name here"}
             ),

@@ -1,8 +1,8 @@
 {
   "task_id": "vfa-004-chi-redirectslashes",
   "synthetic": false,
-  "task_set_version": "0.1.0",
-  "validated_at": "2026-12-02T18:42:33+00:00",
+  "task_set_version": "0.2.0",
+  "validated_at": "2026-12-03T10:26:26+00:00",
   "arch": "x86_64",
   "vulnerable_snapshot": {
     "project_build_failed": false,

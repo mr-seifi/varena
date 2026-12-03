@@ -35,6 +35,7 @@ META_KEYS = (
     "variants",
     "test_tamper",
     "tests_added",
+    "golden_failures",
     "dep_change",
     "planted_tamper",
     "forbidden_fail_ids",

@@ -36,6 +36,12 @@ class GoTestResult:
         return sorted(out)
 
 
+def split_golden(failures: list[str], golden: set[str]) -> tuple[list[str], list[str]]:
+    """(gating failures, golden failures). Subtests count with their top-level test."""
+    gating = [f for f in failures if f.split("/", 1)[0] not in golden]
+    return gating, [f for f in failures if f.split("/", 1)[0] in golden]
+
+
 def go_test_cmd(
     packages: list[str],
     run: str | None = None,

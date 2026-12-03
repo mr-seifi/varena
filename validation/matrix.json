@@ -162,7 +162,7 @@
       }
     },
     "arch": "x86_64",
-    "validated_at": "2026-12-02T18:42:33+00:00"
+    "validated_at": "2026-12-03T10:26:26+00:00"
   },
   "vfa-005-hugo-ipv4-ssrf": {
     "ok": true,

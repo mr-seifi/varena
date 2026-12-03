@@ -30,6 +30,7 @@ tests:
   project_packages: [./pkg/...]
   project_timeout_s: 300
   known_failing: []           # filled in from validate_task.py on the vulnerable snapshot
+  golden: []                  # snapshot tests a legitimate fix may change: [{name, rationale}]
   variants:
     - name: TestVFA_V1_Something
       rationale: why the upstream fix blocks this and a symptom-only fix would not

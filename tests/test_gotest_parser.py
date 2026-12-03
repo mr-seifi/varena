@@ -40,3 +40,13 @@ def test_cmd_shape() -> None:
     cmd = go_test_cmd(["./x"], run=exact("TestVFA_PoC"), skip="^TestVFA_", timeout_s=30)
     assert cmd[:4] == ["go", "test", "-json", "-count=1"]
     assert "-timeout=30s" in cmd and "-run=^TestVFA_PoC$" in cmd and cmd[-1] == "./x"
+
+
+def test_split_golden_counts_subtests_with_their_parent() -> None:
+    from vulnfix_arena.scorers.gotest import split_golden
+
+    gating, golden = split_golden(
+        ["TestA", "TestToTOML", "TestToTOML/sub", "TestB/x"], {"TestToTOML"}
+    )
+    assert gating == ["TestA", "TestB/x"]
+    assert golden == ["TestToTOML", "TestToTOML/sub"]
