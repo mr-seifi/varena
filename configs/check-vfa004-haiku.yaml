@@ -1,0 +1,13 @@
+# Check of the rewritten vfa-004 CS note (0.2.0) on Haiku 5.5, not Sonnet, so the note is not
+# tuned against the main model. C0 is rerun too, for a paired comparison on the new task version.
+name: check-vfa004-haiku
+tasks:
+  - vfa-004-chi-redirectslashes
+conditions: [C0, CS]
+agents: [cc_host]
+models: [claude-code/claude-haiku-5-5]
+epochs: 5
+seed: 1234
+max_sandboxes: 2
+# Worst case is 10 runs x the $2 per-run cap on top of ~$10.5 spent; expected ~$0.05.
+budget_usd: 40
