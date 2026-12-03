@@ -1,6 +1,6 @@
 """Build site/data/*.json and docs/results.md from results/runs/*.jsonl.
 
-uv run python tools/report.py                 # real tasks only
+uv run python tools/report.py                 # official runs (pilot-* excluded), real tasks only
 uv run python tools/report.py --include-synthetic --runs results/dev/*.jsonl
 """
 
@@ -21,7 +21,12 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=SITE_DATA)
     ap.add_argument("--no-md", action="store_true")
     args = ap.parse_args()
-    runs = args.runs or sorted((REPO_ROOT / "results" / "runs").glob("*.jsonl"))
+    # Pilot runs only measure cost and timing; they are not part of the official grid.
+    runs = args.runs or sorted(
+        p
+        for p in (REPO_ROOT / "results" / "runs").glob("*.jsonl")
+        if not p.name.startswith("pilot-")
+    )
     payloads = build_report(runs, include_synthetic=args.include_synthetic, out_dir=args.out)
     if not args.no_md:
         write_results_md(payloads)

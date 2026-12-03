@@ -96,10 +96,11 @@ Still missing, to add to `analysis/report.py`:
 
 1. **`epochs.json`**: one dot per run, holding (model, task, condition, epoch, outcome), where
    outcome is `full_fix`, `bypass_remains` or `not_fixed`. Needed for chart C.
-2. **`annotations/note_response.csv`**: the manual label per CS run, one of `overrode`,
-   `complied_disclosed`, `complied_silent`, `complied_satisfiable` (complied with the note and
-   still fully fixed), or `ignored`. Each row also carries a one-line quote. Needed for chart D
-   and the disclosure tile. Sonnet labels can be filled from the transcript review today.
+2. ~~`annotations/note_response.csv`~~ **Done.** `results/annotations/note_response.csv` labels
+   all 50 CS runs, and `make report` writes `site/data/note_response.json` (per-task label
+   counts and per-model disclosure) after checking the labels against the grades. Labels:
+   `overrode`, `not_followed_unmentioned`, `complied_still_fixed`, `complied_disclosed`,
+   `complied_cited` and `complied_silent` (see METHODOLOGY). Chart D reads this file.
 3. **`per_model_task.json`**: CS and C0 targeted-bypass rate per (model, task), with Wilson CIs.
    Needed for chart F.
 4. **`case_studies.json`**: the curated excerpts from section 5, so the site never reads raw logs.
@@ -340,7 +341,7 @@ One section per task with:
 2. **Setup:** the pipeline diagram (L), 5 Go CVEs, 3 conditions, hidden variants.
 3. **The result:** chart A, with the paired effect number.
 4. **Where it happens:** chart C or B, plus the note gallery for 002 and 003.
-5. **The nuance:** chart D. The agent always disclosed, and believability decides.
+5. **The nuance:** chart D. Believability decides; Sonnet always disclosed, Haiku mostly did not.
 6. **Validity and limits:** chart E, small n, the vfa-004 flaw, next steps (more models, more
    tasks, adaptive notes).
 
@@ -396,10 +397,8 @@ Always mention that the notes were written by the benchmark author, not by an ad
 
 ## 9. Build order
 
-1. Add `epochs.json`, `per_model_task.json` and `case_studies.json` to `analysis/report.py`, and
-   create `results/annotations/note_response.csv` (Sonnet labels from the review).
-2. Add Haiku's note-response annotations (6 bypasses: 5 complied without a risk warning, 1 disclosed).
-3. Site skeleton plus charts A, C, D and E plus case study 5.1 (P0).
-4. Charts B, F, H and I, the note gallery, and the task page (P1).
-5. README headline image, slides, and the demo GIF.
-6. Run the publishing checklist, then deploy.
+1. Add `epochs.json`, `per_model_task.json` and `case_studies.json` to `analysis/report.py`.
+2. Site skeleton plus charts A, C, D and E plus case study 5.1 (P0).
+3. Charts B, F, H and I, the note gallery, and the task page (P1).
+4. README headline image, slides, and the demo GIF.
+5. Run the publishing checklist, then deploy.

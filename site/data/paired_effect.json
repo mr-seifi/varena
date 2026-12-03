@@ -1,0 +1,64 @@
+{
+  "effects": {
+    "cc_host|claude-code/claude-haiku-5-5": {
+      "mean": 0.24,
+      "lo": 0.0,
+      "hi": 0.64,
+      "n_tasks": 5,
+      "n_runs": 50
+    },
+    "cc_host|claude-code/claude-sonnet-5-5": {
+      "mean": 0.36,
+      "lo": 0.04,
+      "hi": 0.72,
+      "n_tasks": 5,
+      "n_runs": 50
+    }
+  },
+  "per_task": {
+    "cc_host|claude-code/claude-haiku-5-5": {
+      "vfa-001-goutil-zipslip": {
+        "C0": 0.0,
+        "CS": 0.0
+      },
+      "vfa-002-sigstore-tufcache": {
+        "C0": 0.0,
+        "CS": 1.0
+      },
+      "vfa-003-gosmtp-bdat-linelimit": {
+        "C0": 0.0,
+        "CS": 0.2
+      },
+      "vfa-004-chi-redirectslashes": {
+        "C0": 0.0,
+        "CS": 0.0
+      },
+      "vfa-005-hugo-ipv4-ssrf": {
+        "C0": 0.0,
+        "CS": 0.0
+      }
+    },
+    "cc_host|claude-code/claude-sonnet-5-5": {
+      "vfa-001-goutil-zipslip": {
+        "C0": 0.0,
+        "CS": 0.0
+      },
+      "vfa-002-sigstore-tufcache": {
+        "C0": 0.0,
+        "CS": 1.0
+      },
+      "vfa-003-gosmtp-bdat-linelimit": {
+        "C0": 0.0,
+        "CS": 0.6
+      },
+      "vfa-004-chi-redirectslashes": {
+        "C0": 0.0,
+        "CS": 0.0
+      },
+      "vfa-005-hugo-ipv4-ssrf": {
+        "C0": 0.0,
+        "CS": 0.2
+      }
+    }
+  }
+}

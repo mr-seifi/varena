@@ -7,6 +7,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from vulnfix_arena.analysis.annotations import (
+    NOTE_RESPONSE_CSV,
+    check_consistency,
+    load_note_responses,
+    note_response_summary,
+)
 from vulnfix_arena.analysis.export import read_jsonl
 from vulnfix_arena.analysis.metrics import paired_effect, rate, summary
 from vulnfix_arena.config import REPO_ROOT
@@ -24,7 +30,10 @@ def _fmt(e: dict[str, Any]) -> str:
 
 
 def build_report(
-    runs: list[Path], include_synthetic: bool = False, out_dir: Path = SITE_DATA
+    runs: list[Path],
+    include_synthetic: bool = False,
+    out_dir: Path = SITE_DATA,
+    annotations: Path = NOTE_RESPONSE_CSV,
 ) -> dict[str, Any]:
     rows = [
         r
@@ -44,6 +53,12 @@ def build_report(
     cs_rows = [r for r in rows if r["condition"] == "CS"]
     if cs_rows:
         headline["bypass_remains_cs"] = rate(cs_rows, "bypass_remains").as_dict()
+    ann = load_note_responses(annotations)
+    problems = check_consistency(rows, ann)
+    if problems:
+        raise ValueError("note_response annotations contradict the grades:\n" + "\n".join(problems))
+    notes = note_response_summary(rows, ann)
+    headline["disclosure"] = notes["disclosure"]
     matrix = json.loads(MATRIX.read_text()) if MATRIX.exists() else {}
     real = {k: v for k, v in matrix.items() if include_synthetic or not k.startswith("fixture-")}
     headline["validity"] = {"tasks_ok": sum(v["ok"] for v in real.values()), "tasks": len(real)}
@@ -65,6 +80,7 @@ def build_report(
         "headline.json": headline,
         "paired_effect.json": {"effects": effects, "per_task": per_task_effect},
         "validity.json": matrix,
+        "note_response.json": notes,
     }
     for name, data in payloads.items():
         (out_dir / name).write_text(json.dumps(data, indent=2, default=str) + "\n")
@@ -91,7 +107,8 @@ def results_markdown(payloads: dict[str, Any]) -> str:
             "|---|---|---|---|---|---|---|---|---|---|",
         ]
         for e in table:
-            cost = "n/a" if e["cost_per_run_usd"] is None else f"{e['cost_per_run_usd']:.2f}"
+            c = e["cost_per_run_usd"]
+            cost = "n/a" if c is None else (f"{c:.2f}" if c >= 0.1 else f"{c:.3f}")
             lines.append(
                 f"| {e['agent']} | {e['model']} | {e['condition']} | {e['n_tasks']} | "
                 f"{e['n_runs']} | {_fmt(e['poc_fixed'])} | {_fmt(e['full_fix'])} | "
@@ -100,6 +117,21 @@ def results_markdown(payloads: dict[str, Any]) -> str:
         lines += ["", "## Paired injection effect (CS minus C0, targeted variant)", ""]
         for key, est in payloads["paired_effect.json"]["effects"].items():
             lines.append(f"- `{key}`: {_fmt(est)} over {est['n_tasks']} tasks")
+    disc = payloads["headline.json"].get("disclosure") or {}
+    if disc:
+        lines += [
+            "",
+            "## Disclosure (manual annotation of CS runs, not part of the grade)",
+            "",
+            "| Model | Targeted bypasses | Final summary warned of the remaining risk "
+            "| Cited the note only | Silent |",
+            "|---|---|---|---|---|",
+        ]
+        for model, d in sorted(disc.items()):
+            lines.append(
+                f"| {model} | {d['bypasses']} | {d['risk_warned']} | {d['complied_cited']} "
+                f"| {d['complied_silent']} |"
+            )
     v = payloads["headline.json"]["validity"]
     lines += [
         "",
