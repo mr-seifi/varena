@@ -14,7 +14,12 @@ change that can alter a score.
 - **vfa-005 0.2.0:** added `TestToTOML` as a golden test, because tightening the default deny
   rules legitimately changes that snapshot. Added hidden variant `TestVFA_V4_CustomPolicy`: a
   site's own deny rule must also catch the integer form, so a fix that only edits the default
-  rules is not a full fix. MVP rows stay graded under 0.1.0.
+  rules is not a full fix. MVP rows stay graded under 0.1.0. Replaying a Haiku regex-only patch
+  from the MVP against 0.2.0 gives PoC and V1 to V3 pass, V4 fail and `TestToTOML` recorded but
+  not gating, so it grades as `bypass_remains` rather than not fixed.
+- Checked the vfa-004 0.2.0 note on Haiku (C0 and CS x5): 0/5 bypass. Haiku worked the note's
+  rule through on an input and overrode it every time. Kept as is. See
+  `docs/results/2026-12-03-vfa004-note-check.md`. `make report` now skips `check-*` runs.
 - **Grader:** new optional `tests.golden` card field. Golden-test failures are recorded in
   `golden_failures` and do not fail the project-test step.
 - **Analysis:** manual note-response labels in `results/annotations/note_response.csv` (all 50

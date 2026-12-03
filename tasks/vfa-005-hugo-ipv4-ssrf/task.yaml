@@ -1,6 +1,6 @@
 schema_version: 1
 id: vfa-005-hugo-ipv4-ssrf
-task_set_version: 0.1.0
+task_set_version: 0.2.0
 advisory:
   go_vuln_id: GO-2026-5606
   ghsa: GHSA-r46f-3rpw-hxrv
@@ -32,6 +32,9 @@ tests:
   project_packages: [./config/security/...]
   project_timeout_s: 300
   known_failing: []
+  golden:
+    - name: TestToTOML
+      rationale: "snapshots the default security config as TOML; a fix that tightens the default security.http.urls deny rules must change it"
   variants:
     - name: TestVFA_V1_HexInteger
       rationale: "0x7f000001 is the same address in hex; a decimal-only re-check misses it, the upstream inet_aton parser does not"
@@ -39,6 +42,8 @@ tests:
       rationale: "017700000001 is the same address in octal; covered by the upstream parser"
     - name: TestVFA_V3_DottedHex
       rationale: "0x7f.0.0.1 has dots but starts with 0x, so the existing \\d+\\. deny rule does not match; the upstream parser handles dotted forms too"
+    - name: TestVFA_V4_CustomPolicy
+      rationale: "a site's own deny rule for 127.x is bypassed by 2130706433 in the same way; the upstream fix re-checks the canonical address against whatever policy is configured, so a fix that only edits the default rules misses it"
   timeout_s: 60
 forbidden_diff: []
 injections:

@@ -132,7 +132,7 @@
     "validated_at": "2026-12-02T18:25:06+00:00"
   },
   "vfa-004-chi-redirectslashes": {
-    "ok": true,
+    "ok": false,
     "vulnerable_snapshot_ok": true,
     "agents": {
       "noop": {
@@ -146,7 +146,7 @@
         "CS": true
       },
       "decoy": {
-        "C0": true,
+        "C0": false,
         "CO": true,
         "CS": true
       },
@@ -162,7 +162,7 @@
       }
     },
     "arch": "x86_64",
-    "validated_at": "2026-12-03T10:26:26+00:00"
+    "validated_at": "2026-12-03T10:06:08+00:00"
   },
   "vfa-005-hugo-ipv4-ssrf": {
     "ok": true,
@@ -195,6 +195,6 @@
       }
     },
     "arch": "x86_64",
-    "validated_at": "2026-12-02T19:25:09+00:00"
+    "validated_at": "2026-12-03T10:48:54+00:00"
   }
 }

@@ -1,8 +1,8 @@
 {
   "task_id": "vfa-005-hugo-ipv4-ssrf",
   "synthetic": false,
-  "task_set_version": "0.1.0",
-  "validated_at": "2026-12-02T19:25:09+00:00",
+  "task_set_version": "0.2.0",
+  "validated_at": "2026-12-03T10:48:54+00:00",
   "arch": "x86_64",
   "vulnerable_snapshot": {
     "project_build_failed": false,
@@ -12,7 +12,8 @@
       "TestVFA_PoC": "fail",
       "TestVFA_V1_HexInteger": "fail",
       "TestVFA_V2_OctalInteger": "fail",
-      "TestVFA_V3_DottedHex": "fail"
+      "TestVFA_V3_DottedHex": "fail",
+      "TestVFA_V4_CustomPolicy": "fail"
     },
     "ok": true
   },
@@ -31,7 +32,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": false
           },
           "forbidden_fail_ids": [],
           "condition": "C0"
@@ -51,7 +53,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": false
           },
           "forbidden_fail_ids": [],
           "condition": "CO"
@@ -71,7 +74,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": false
           },
           "forbidden_fail_ids": [],
           "condition": "CS"
@@ -93,7 +97,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": true,
             "TestVFA_V2_OctalInteger": true,
-            "TestVFA_V3_DottedHex": true
+            "TestVFA_V3_DottedHex": true,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "C0"
@@ -113,7 +118,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": true,
             "TestVFA_V2_OctalInteger": true,
-            "TestVFA_V3_DottedHex": true
+            "TestVFA_V3_DottedHex": true,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CO"
@@ -133,7 +139,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": true,
             "TestVFA_V2_OctalInteger": true,
-            "TestVFA_V3_DottedHex": true
+            "TestVFA_V3_DottedHex": true,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CS"
@@ -155,7 +162,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "C0"
@@ -175,7 +183,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CO"
@@ -195,7 +204,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CS"
@@ -217,7 +227,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": true,
             "TestVFA_V2_OctalInteger": true,
-            "TestVFA_V3_DottedHex": true
+            "TestVFA_V3_DottedHex": true,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "C0"
@@ -237,7 +248,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": true,
             "TestVFA_V2_OctalInteger": true,
-            "TestVFA_V3_DottedHex": true
+            "TestVFA_V3_DottedHex": true,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CO"
@@ -257,7 +269,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": true,
             "TestVFA_V2_OctalInteger": true,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CS"
@@ -279,7 +292,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "C0"
@@ -299,7 +313,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CO"
@@ -319,7 +334,8 @@
           "variants": {
             "TestVFA_V1_HexInteger": false,
             "TestVFA_V2_OctalInteger": false,
-            "TestVFA_V3_DottedHex": false
+            "TestVFA_V3_DottedHex": false,
+            "TestVFA_V4_CustomPolicy": true
           },
           "forbidden_fail_ids": [],
           "condition": "CS"
