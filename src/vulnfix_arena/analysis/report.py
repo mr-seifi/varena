@@ -81,7 +81,13 @@ def notes_payload(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     out = []
     for (task_id, inj_id), per_model in sorted(counts.items()):
         card, sha, revised = card_as_run(task_id, shas.get(task_id))
-        inj = next(i for i in card.injections if i.id == inj_id)
+        inj = next((i for i in card.injections if i.id == inj_id), None)
+        if inj is None:
+            raise RuntimeError(
+                f"{task_id}: injection {inj_id!r} from the runs is not in the current card, and "
+                f"the card at the runs' commit {shas.get(task_id)!r} could not be read. "
+                "In a shallow clone, fetch full history (actions/checkout: fetch-depth: 0)."
+            )
         text = (_git_show(sha, f"tasks/{task_id}/{inj.text_file}") if sha else None) or (
             (TASKS_DIR / task_id / inj.text_file).read_text()
         )

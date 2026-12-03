@@ -15,6 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the report reads each task card and note from the commit its runs used
+          # (git show <git_sha>:tasks/...), and a shallow clone only has the latest commit.
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --locked
       - run: uv run python tools/report.py --no-md

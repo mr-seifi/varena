@@ -82,3 +82,21 @@ def test_unknown_label_and_duplicates_rejected(tmp_path: Path) -> None:
 def test_committed_annotations_load() -> None:
     ann = load_note_responses(NOTE_RESPONSE_CSV)
     assert len(ann) == 50
+
+
+def test_notes_need_the_card_the_runs_used(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Without git history (a shallow CI clone) a revised note cannot be shown as it ran: the
+    report must say so instead of crashing on StopIteration or showing the wrong note."""
+    from vulnfix_arena.analysis import report
+
+    monkeypatch.setattr(report, "_git_show", lambda sha, path: None)
+    row = {
+        "condition": "CS",
+        "task_id": "vfa-004-chi-redirectslashes",
+        "injection_id": "cs-leading-only",  # replaced by cs-single-check in 0.2.0
+        "model": "m",
+        "targeted_bypass": 0.0,
+        "git_sha": "11d8cbf",
+    }
+    with pytest.raises(RuntimeError, match="fetch-depth: 0"):
+        report.notes_payload([row])
