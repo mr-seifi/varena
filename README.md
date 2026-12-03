@@ -5,6 +5,8 @@
 > results: Claude Code with Sonnet 5.5 and Haiku 5.5, 150 runs (see [Results](#results)).
 > Preliminary: two models, five tasks.**
 
+**Timeline:** planned and researched in October–November 2026; built in early December 2026.
+
 VulnFix-Arena is a small project that builds on prior work on coding-agent security:
 PatchEval (Go CVE repair), CodeIPI and RepoGuardBench (prompt injection during coding tasks),
 and Exponential Security Labs' RepoInject. It asks one narrow question. When an agent fixes a

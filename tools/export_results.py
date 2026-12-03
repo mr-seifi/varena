@@ -1,6 +1,6 @@
 """Export `.eval` logs to `results/runs/<name>.jsonl`.
 
-uv run python tools/export_results.py logs/mvp/*.eval --name mvp-2026-12-10
+uv run python tools/export_results.py logs/mvp/*.eval --name mvp-YYYYMMDDTHHMMSSZ
 """
 
 from __future__ import annotations
